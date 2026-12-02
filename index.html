@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyen Nam Phong — AI Image Creator Portfolio</title>
+<meta name="description" content="AI-generated product scenes for personalized gifts: family, pet and baby products. Portfolio of Nguyen Nam Phong, AI Image Creator based in Vietnam.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f2;--ink:#1d1b18;--mut:#6b655c;--line:#e7e0d4;--acc:#c0562f;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-family:Fraunces,serif;font-weight:600;font-size:20px;text-decoration:none}
+.logo span{color:var(--acc)}
+nav a{margin-left:22px;font-size:14px;font-weight:500;text-decoration:none;color:var(--mut)}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:40px 0 64px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(36px,5vw,58px);line-height:1.08;margin:12px 0 18px}
+.lead{font-size:18px;color:var(--mut);max-width:34em}
+.btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.pri{background:var(--ink);color:#fff}
+.btn:hover{opacity:.85}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.collage img{width:100%;border-radius:14px;display:block;aspect-ratio:4/5;object-fit:cover}
+.collage img:nth-child(2){margin-top:40px}
+.grp{padding:28px 0 20px;border-top:1px solid var(--line)}
+.grp h2,.blk h2{font-family:Fraunces,serif;font-weight:600;font-size:30px;margin:12px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+.g4{grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.g4{grid-template-columns:1fr}}
+.card{margin:0;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(60,40,20,.06)}
+.ph{all:unset;cursor:zoom-in;display:block}
+.ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform .4s}
+.card:hover .ph img{transform:scale(1.025)}
+figcaption{padding:16px 18px 18px}
+figcaption h3{margin:0 0 4px;font-size:17px}
+figcaption p{margin:0;color:var(--mut);font-size:14.5px}
+.tool{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#f2ebe0;color:#7a5b3a}
+details{margin-top:10px;font-size:13.5px}
+summary{cursor:pointer;color:var(--acc);font-weight:600}
+.prompt{margin-top:8px !important;font-family:ui-monospace,Menlo,monospace;font-size:12.5px !important;line-height:1.55;background:#f7f3ec;padding:10px 12px;border-radius:10px;color:#4a443c !important}
+.blk{padding:40px 0;border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{background:var(--card);border-radius:14px;padding:20px;border:1px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:Fraunces,serif;font-size:26px;color:var(--acc);display:block;margin-bottom:6px}
+.step h3{margin:0 0 6px;font-size:16px}.step p{margin:0;font-size:14.5px;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools span{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:500}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.contact p{margin:4px 0;color:var(--mut)}
+footer{padding:28px 0 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+#lb{position:fixed;inset:0;background:rgba(20,16,12,.92);display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column;padding:20px}
+#lb.on{display:flex}
+#lb img{max-width:min(92vw,900px);max-height:82vh;border-radius:10px}
+#lb .cap{color:#eee;margin-top:12px;font-size:14px;text-align:center}
+#lb button{position:absolute;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;padding:10px 16px}
+#lb .x{top:10px;right:14px}#lb .pv{left:8px;top:50%}#lb .nx{right:8px;top:50%}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}nav{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="#">Nam Phong<span>.</span></a>
+<nav><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav></header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">AI Image Creator · Vietnam (remote)</div>
+    <h1>Realistic product scenes for personalized gifts</h1>
+    <p class="lead">I'm Nguyen Nam Phong. I write prompts and build lifestyle scenes that show personalized products — family prints, pet portraits, baby keepsakes — the way customers will live with them, with names and text rendered cleanly.</p>
+    <div class="btns"><a class="btn pri" href="#work">View work</a><a class="btn" href="Nguyen_Nam_Phong_CV.pdf" target="_blank" rel="noopener">Download CV</a></div>
+  </div>
+  <div class="collage"><img src="img/lyto-03-dog-blanket.webp" alt="Golden retriever on a blanket printed with its own portrait"><img src="img/lyto-01-baby-blanket.webp" alt="Baby blanket with the name Noah on a crib"></div>
+</section>
+
+<div id="work">
+<section class="grp"><h2>For couples &amp; families</h2><div class="grid"><figure class="card" data-i="0">
+  <button class="ph" aria-label="Open Illustrated family portrait poster"><img src="img/lyto-05-family-portrait.webp" alt="Illustrated family portrait poster: Framed faceless-style family print in a warm evening living room." loading="lazy" width="896" height="1120"></button>
+  <figcaption><h3>Illustrated family portrait poster</h3><p>Framed faceless-style family print in a warm evening living room.</p>
+  <span class="tool">GPT Image 2.6 (Higgsfield)</span>
+  <details><summary>Prompt</summary><p class="prompt">Photorealistic interior photo. A large framed personalized family portrait poster hangs above a beige boucle sofa in a warm modern living room. Flat minimalist illustration of a family (father, mother, girl, toddler boy, dachshund), faceless style, soft pastel colors, text &quot;The Fischer Family · est. 2015&quot; in serif letters. Black thin frame with white mat, soft evening lamp light. Straight-on camera, 35mm, realistic glass reflection, text sharp and correctly spelled, no other text, no logos.</p></details></figcaption>
+</figure><figure class="card" data-i="1">
+  <button class="ph" aria-label="Open Couple star map print"><img src="img/lyto-06-star-map.webp" alt="Couple star map print: Night-sky print for an anniversary, styled above a linen bed." loading="lazy" width="896" height="1120"></button>
+  <figcaption><h3>Couple star map print</h3><p>Night-sky print for an anniversary, styled above a linen bed.</p>
+  <span class="tool">GPT Image 2.6 (Higgsfield)</span>
+  <details><summary>Prompt</summary><p class="prompt">Photorealistic bedroom interior photo. A personalized couple star map print in a slim brass frame hangs above a bed with white and sand linen bedding. Deep navy print with a circular white star map and constellation lines, text &quot;Lena &amp; Tom&quot; in fine script and &quot;14 February 2020 · Berlin&quot; in small caps. Warm evening light from a bedside lamp, eucalyptus on the nightstand. Eye-level, 35mm, realistic frame shadow and glass reflection, no other text, no logos.</p></details></figcaption>
+</figure><figure class="card" data-i="2">
+  <button class="ph" aria-label="Open Christmas family pillow"><img src="img/lyto-08-family-pillow.webp" alt="Christmas family pillow: Matching-pajama family illustration printed on a linen cushion." loading="lazy" width="896" height="1120"></button>
+  <figcaption><h3>Christmas family pillow</h3><p>Matching-pajama family illustration printed on a linen cushion.</p>
+  <span class="tool">Nano Banana 2.1 (Google Flow)</span>
+  <details><summary>Prompt</summary><p class="prompt">Photorealistic e-commerce lifestyle photo for a personalized family gift. A square linen throw pillow on a beige sofa next to a decorated Christmas tree, printed with a flat illustration of a family in matching red Christmas pajamas with a golden retriever, faceless minimalist style, text &quot;The Weber Family&quot; and &quot;Christmas 2026&quot; in dark green serif letters. Fairy light bokeh, wrapped presents, mug of cocoa, cozy evening light. 50mm lens, realistic fabric weave and print following the pillow curve, no other text, no logos.</p></details></figcaption>
+</figure></div></section>
+<section class="grp"><h2>For pet lovers</h2><div class="grid"><figure class="card" data-i="3">
+  <button class="ph" aria-label="Open Pet portrait blanket"><img src="img/lyto-03-dog-blanket.webp" alt="Pet portrait blanket: The dog and its own painted portrait — matching fur, face and colour." loading="lazy" width="896" height="1120"></button>
+  <figcaption><h3>Pet portrait blanket</h3><p>The dog and its own painted portrait — matching fur, face and colour.</p>
+  <span class="tool">GPT Image 2.6 (Higgsfield)</span>
+  <details><summary>Prompt</summary><p class="prompt">Photorealistic lifestyle photo of a pet gift. A happy golden retriever lies on a grey linen sofa on a personalized fleece throw blanket showing a painted portrait of the same dog on a terracotta background with the name &quot;COOPER&quot; in bold cream letters. Cozy living room, late afternoon light, plants and knitted cushion, gentle bokeh. The dog&#x27;s fur and face match the portrait. Natural fabric folds, realistic shadows, 35mm lens, no extra text, no logos.</p></details></figcaption>
+</figure><figure class="card" data-i="4">
+  <button class="ph" aria-label="Open Pet portrait mug"><img src="img/lyto-04-cat-mug.webp" alt="Pet portrait mug: Illustrated cat portrait wrapping naturally around a ceramic mug." loading="lazy" width="896" height="1120"></button>
+  <figcaption><h3>Pet portrait mug</h3><p>Illustrated cat portrait wrapping naturally around a ceramic mug.</p>
+  <span class="tool">GPT Image 2.6 (Higgsfield)</span>
+  <details><summary>Prompt</summary><p class="prompt">Photorealistic product photo for a pet-lover gift. A white ceramic coffee mug on a light marble kitchen counter, printed with a hand-drawn illustration of a grey tabby cat&#x27;s face and the name &quot;Mochi&quot; in black handwritten script. A real grey tabby cat sits behind the mug, slightly out of focus. Morning sunlight, steam from fresh coffee, a croissant. The print wraps around the curved mug with correct perspective. 50mm, shallow depth of field, crisp legible name, no other text, no logos.</p></details></figcaption>
+</figure><figure class="card" data-i="5">
+  <button class="ph" aria-label="Open Pet Christmas ornament"><img src="img/lyto-10-pet-ornament.webp" alt="Pet Christmas ornament: Ceramic ornament on the tree, the real dog asleep underneath." loading="lazy" width="896" height="1120"></button>
+  <figcaption><h3>Pet Christmas ornament</h3><p>Ceramic ornament on the tree, the real dog asleep underneath.</p>
+  <span class="tool">Nano Banana 2.1 (Google Flow)</span>
+  <details><summary>Prompt</summary><p class="prompt">Photorealistic e-commerce lifestyle photo for a personalized pet gift. A round white ceramic Christmas ornament on a decorated tree, printed with a hand-painted portrait of a French bulldog in a tiny red scarf and the name &quot;Max&quot; in gold script. Warm fairy-light bokeh, sharp pine needles, a real matching French bulldog asleep on a knitted blanket under the tree, out of focus. Cozy evening, 85mm, shallow depth of field, realistic ceramic gloss, no other text, no logos.</p></details></figcaption>
+</figure></div></section>
+<section class="grp"><h2>For young parents</h2><div class="grid g4"><figure class="card" data-i="6">
+  <button class="ph" aria-label="Open Baby name blanket"><img src="img/lyto-01-baby-blanket.webp" alt="Baby name blanket: Woodland-pattern blanket with the child&#x27;s name, draped over a crib." loading="lazy" width="896" height="1120"></button>
+  <figcaption><h3>Baby name blanket</h3><p>Woodland-pattern blanket with the child&#x27;s name, draped over a crib.</p>
+  <span class="tool">GPT Image 2.6 (Higgsfield)</span>
+  <details><summary>Prompt</summary><p class="prompt">Photorealistic lifestyle product photo for an e-commerce gift shop. A soft personalized baby blanket, cream background with an illustrated woodland pattern (fox, bear, rabbit, trees) and the name &quot;NOAH&quot; in large navy rounded letters, draped over the rail of a white wooden crib. Bright Scandinavian nursery, warm morning sunlight, beige and sage tones, plush bunny. 35mm at f/2.8, natural fabric folds, the name sharp and legible, no extra text, no logos.</p></details></figcaption>
+</figure><figure class="card" data-i="7">
+  <button class="ph" aria-label="Open Birth announcement poster"><img src="img/lyto-02-birth-poster.webp" alt="Birth announcement poster: Watercolour birth stats print styled above a changing dresser." loading="lazy" width="896" height="1120"></button>
+  <figcaption><h3>Birth announcement poster</h3><p>Watercolour birth stats print styled above a changing dresser.</p>
+  <span class="tool">GPT Image 2.6 (Higgsfield)</span>
+  <details><summary>Prompt</summary><p class="prompt">Photorealistic interior product photo. A framed personalized birth poster in a light-oak frame above a wooden baby changing dresser. Minimalist watercolor of a sleeping baby bear and typography: &quot;Emma&quot; (large script), &quot;12 March 2026 · 3,240 g · 51 cm&quot;. Dried flowers and folded muslin cloths on the dresser. Soft diffused daylight, calm neutral nursery, realistic glass reflection, straight-on 50mm, text correctly spelled, no other text, no logos.</p></details></figcaption>
+</figure><figure class="card" data-i="8">
+  <button class="ph" aria-label="Open Baby&#x27;s first Christmas stocking"><img src="img/lyto-09-baby-stocking.webp" alt="Baby&#x27;s first Christmas stocking: Embroidered name and reindeer on a chunky knit stocking." loading="lazy" width="896" height="1120"></button>
+  <figcaption><h3>Baby&#x27;s first Christmas stocking</h3><p>Embroidered name and reindeer on a chunky knit stocking.</p>
+  <span class="tool">Nano Banana 2.1 (Google Flow)</span>
+  <details><summary>Prompt</summary><p class="prompt">Photorealistic e-commerce lifestyle photo for a personalized baby gift. A cream knitted Christmas stocking on a white fireplace mantel, with the name &quot;Mia&quot; embroidered in soft red, a small embroidered reindeer and &quot;Baby&#x27;s First Christmas&quot; in small green embroidery. Eucalyptus garland and fairy lights, cozy Scandinavian living room, warm evening light. 50mm, shallow depth of field, realistic knit and thread texture, text correctly spelled, no other text, no logos.</p></details></figcaption>
+</figure><figure class="card" data-i="9">
+  <button class="ph" aria-label="Open Wooden name puzzle"><img src="img/lyto-07-name-puzzle.webp" alt="Wooden name puzzle: Toddler hands placing painted letters into a beech-wood board." loading="lazy" width="896" height="1120"></button>
+  <figcaption><h3>Wooden name puzzle</h3><p>Toddler hands placing painted letters into a beech-wood board.</p>
+  <span class="tool">Nano Banana 2.1 (Google Flow)</span>
+  <details><summary>Prompt</summary><p class="prompt">Photorealistic e-commerce lifestyle photo for a personalized kids gift. A beech wood name puzzle on a light play mat, chunky letters spelling &quot;LEO&quot; (sage green, mustard yellow, dusty blue) plus a wooden lion and star. A toddler&#x27;s hands place the letter O. Bright kids room, soft morning light, wooden toys blurred behind. 45-degree top-down, 50mm, realistic wood grain and painted edges, letters correct, no other text, no logos.</p></details></figcaption>
+</figure></div></section>
+
+</div>
+
+<section class="blk" id="process">
+  <h2>How I work</h2>
+  <div class="steps">
+    <div class="step"><h3>Brief</h3><p>Product, personalization (name, date, pet), target customer, season and brand look.</p></div>
+    <div class="step"><h3>Prompt</h3><p>Structured prompt: product &amp; exact text, setting, light, lens, and what to exclude.</p></div>
+    <div class="step"><h3>Generate &amp; select</h3><p>Several variations, then pick for realism, correct spelling and consistent lighting.</p></div>
+    <div class="step"><h3>Check &amp; deliver</h3><p>Zoom-in QA on text, hands, edges and reflections; export and file neatly by product.</p></div>
+  </div>
+</section>
+
+<section class="blk">
+  <h2>Tools</h2>
+  <div class="tools"><span>Google Flow · Nano Banana</span><span>Higgsfield · GPT Image</span><span>ChatGPT</span><span>Gemini</span><span>Adobe Photoshop</span><span>Canva</span><span>CapCut</span><span>Google Drive</span></div>
+</section>
+
+<section class="blk" id="contact">
+  <div class="contact">
+    <div><h2>Let's work together</h2>
+    <p>namphongnguyen129@gmail.com · +84 989 909 275</p>
+    <p>Based in Vietnam · available for full-time remote work</p></div>
+    <div class="btns"><a class="btn pri" href="mailto:namphongnguyen129@gmail.com">Email me</a><a class="btn" href="Nguyen_Nam_Phong_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></div>
+  </div>
+</section>
+
+<footer>All images on this page are AI-generated concept visuals created for this portfolio. Names, dates and products shown are fictional.</footer>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><img alt=""><div class="cap"></div><button class="nx" aria-label="Next">›</button></div>
+<script>
+const W=[["lyto-05-family-portrait", "Illustrated family portrait poster", "GPT Image 2.6 (Higgsfield)"], ["lyto-06-star-map", "Couple star map print", "GPT Image 2.6 (Higgsfield)"], ["lyto-08-family-pillow", "Christmas family pillow", "Nano Banana 2.1 (Google Flow)"], ["lyto-03-dog-blanket", "Pet portrait blanket", "GPT Image 2.6 (Higgsfield)"], ["lyto-04-cat-mug", "Pet portrait mug", "GPT Image 2.6 (Higgsfield)"], ["lyto-10-pet-ornament", "Pet Christmas ornament", "Nano Banana 2.1 (Google Flow)"], ["lyto-01-baby-blanket", "Baby name blanket", "GPT Image 2.6 (Higgsfield)"], ["lyto-02-birth-poster", "Birth announcement poster", "GPT Image 2.6 (Higgsfield)"], ["lyto-09-baby-stocking", "Baby's first Christmas stocking", "Nano Banana 2.1 (Google Flow)"], ["lyto-07-name-puzzle", "Wooden name puzzle", "Nano Banana 2.1 (Google Flow)"]];let cur=0;const lb=document.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('.cap');
+function show(i){cur=(i+W.length)%W.length;li.src='img/'+W[cur][0]+'.webp';li.alt=W[cur][1];lc.textContent=W[cur][1]+' — '+W[cur][2];lb.classList.add('on')}
+document.querySelectorAll('.card').forEach(c=>c.querySelector('.ph').onclick=()=>show(+c.dataset.i));
+lb.querySelector('.x').onclick=()=>lb.classList.remove('on');
+lb.querySelector('.pv').onclick=()=>show(cur-1);lb.querySelector('.nx').onclick=()=>show(cur+1);
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
+document.onkeydown=e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)};
+</script>
+</body>
+</html>
